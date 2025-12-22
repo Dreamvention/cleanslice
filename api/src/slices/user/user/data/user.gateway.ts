@@ -3,7 +3,6 @@ import { Prisma } from '@prisma/client';
 import { IUserGateway, IUserFilter, IUserData, ICreateUserData, IUpdateUserData } from '../domain';
 import { UserMapper } from './user.mapper';
 import { PrismaService } from '#prisma';
-import { IMetaResponse } from '#core/domain';
 
 @Injectable()
 export class UserGateway implements IUserGateway {
@@ -12,7 +11,7 @@ export class UserGateway implements IUserGateway {
     private map: UserMapper,
   ) {}
 
-  async getUsers(filter?: IUserFilter): Promise<{ data: IUserData[]; meta: IMetaResponse }> {
+  async getUsers(filter?: IUserFilter): Promise<{ data: IUserData[]; total: number }> {
     const options: Prisma.UserFindManyArgs = {
       where: {},
       include: { teams: true },
@@ -37,7 +36,7 @@ export class UserGateway implements IUserGateway {
     if (filter?.ids) {
       options.where.id = { in: filter.ids };
     }
-    if (filter.page && filter.perPage) {
+    if (filter?.page && filter?.perPage) {
       options.skip = (filter.page - 1) * filter.perPage;
       options.take = filter.perPage;
     }
@@ -48,12 +47,7 @@ export class UserGateway implements IUserGateway {
     const total = await this.prisma.user.count({ where: options.where });
     return {
       data: results.map((result) => this.map.toData(result)),
-      meta: {
-        total: total,
-        lastPage: total / filter.perPage + (total % filter.perPage) > 0 ? 1 : 0,
-        currentPage: filter.page ?? 1,
-        perPage: filter.perPage ?? 20,
-      },
+      total,
     };
   }
 

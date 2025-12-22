@@ -1,8 +1,7 @@
-import { IMetaResponse } from '#core';
 import { IUserData, ICreateUserData, IUpdateUserData } from './user.types';
 
 export abstract class IUserGateway {
-  abstract getUsers(filter?: IUserFilter): Promise<{ data: IUserData[]; meta: IMetaResponse }>;
+  abstract getUsers(filter?: IUserFilter): Promise<{ data: IUserData[]; total: number }>;
   abstract getUser(id: string): Promise<IUserData>;
   abstract createUser(data: ICreateUserData): Promise<IUserData>;
   abstract updateUser(id: string, data: IUpdateUserData): Promise<IUserData>;
@@ -12,7 +11,7 @@ export abstract class IUserGateway {
 export interface IUserFilter {
   search?: string;
   ids?: string[];
-  email: string;
+  email?: string;
   page?: number;
   perPage?: number;
 }

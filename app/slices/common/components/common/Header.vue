@@ -11,16 +11,11 @@ const authStore = useAuthStore();
         >
         <MenuTop v-if="authStore.isAuthenticated" />
       </div>
-      <div class="">
-        <NuxtLink
-          v-if="authStore.isAuthenticated"
-          :to="{ name: pages.logout }"
-          class="text-sm hover:font-semibold inline-flex items-center"
-          ><Icon name="LogOut" /><span class="hidden md:block ml-2">Sign out</span></NuxtLink
-        >
-        <NuxtLink v-else :to="{ name: pages.login }" class="text-sm hover:font-semibold inline-flex items-center"
-          ><Icon name="LogIn" /><span class="hidden sm:block ml-2">Sign in</span></NuxtLink
-        >
+      <div>
+        <AccountDropdown v-if="authStore.isAuthenticated" />
+        <NuxtLink v-else :to="{ name: pages.login }" class="text-sm hover:font-semibold inline-flex items-center">
+          <Icon name="LogIn" /><span class="hidden sm:block ml-2">Sign in</span>
+        </NuxtLink>
       </div>
     </div>
   </nav>

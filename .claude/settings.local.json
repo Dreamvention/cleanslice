@@ -4,7 +4,9 @@
       "Bash(claude mcp add:*)",
       "Bash(claude mcp:*)",
       "Bash(tree:*)",
-      "Bash(npm run build:*)"
+      "Bash(npm run build:*)",
+      "Bash(cat:*)",
+      "Bash(xargs:*)"
     ],
     "deny": []
   }

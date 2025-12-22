@@ -28,7 +28,7 @@ export class AuthController {
     type: BaseErrorDto,
   })
   @Get('/me')
-  async getLoggedInUser(@User() user: any) {
+  async getLoggedInUser(@User() user: IUserData): Promise<IUserData> {
     return user;
   }
 

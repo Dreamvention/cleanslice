@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AuthController } from './auth.controller';
 import { BasicAuthGateway, CognitoAuthGateway } from './data';
-import { IAuthGateway } from './domain';
+import { IAuthGateway, AuthService } from './domain';
 import { UserModule } from '../user/user.module';
 import { JwtModule } from '@nestjs/jwt';
 import { authConfig } from './auth.config';
@@ -19,12 +19,13 @@ import { RoleGuard } from './role.guard';
       provide: IAuthGateway,
       useClass: process.env.AUTH_TYPE === 'cognito' ? CognitoAuthGateway : BasicAuthGateway,
     },
+    AuthService,
     {
       provide: APP_GUARD,
       useClass: RoleGuard,
     },
   ],
   controllers: [AuthController],
-  exports: [IAuthGateway],
+  exports: [IAuthGateway, AuthService],
 })
 export class AuthModule {}

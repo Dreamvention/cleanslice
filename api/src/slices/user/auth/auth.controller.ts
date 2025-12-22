@@ -1,5 +1,5 @@
 import { Controller, Post, Body, Get, Redirect, Query, BadRequestException, UseGuards, Request } from '@nestjs/common';
-import { IAuthGateway, IAuthData } from './domain';
+import { AuthService, IAuthData } from './domain';
 import { RegisterUserDto, LoginUserDto, AuthDto, RefreshTokenDto } from './dtos';
 import { UserDto } from '../user/dtos/user.dto';
 import { IUserData, RoleTypes } from '../user/domain';
@@ -13,7 +13,7 @@ import { User } from './user.decorator';
 @ApiBearerAuth()
 @Controller('auth')
 export class AuthController {
-  constructor(private authGateway: IAuthGateway) {}
+  constructor(private readonly authService: AuthService) {}
 
   @ApiOperation({
     summary: 'Get Current User',
@@ -72,7 +72,7 @@ export class AuthController {
   @Post('login')
   async login(@Body() data: LoginUserDto) {
     try {
-      return await this.authGateway.login(data.email, data.password);
+      return await this.authService.login(data.email, data.password);
     } catch (e) {
       throw new BadRequestException(e.message);
     }
@@ -115,7 +115,7 @@ export class AuthController {
   @Post('register')
   async register(@Body() data: RegisterUserDto): Promise<IUserData> {
     data.roles = [RoleTypes.User];
-    return await this.authGateway.register(data);
+    return await this.authService.register(data);
   }
 
   @Public()
@@ -160,7 +160,7 @@ export class AuthController {
   })
   @Get('confirm')
   async confirm(@Query('token') token: string, @Query('email') email: string) {
-    await this.authGateway.confirm(token, email);
+    await this.authService.confirm(token, email);
     return { message: 'Email confirmed successfully' };
   }
 
@@ -205,7 +205,7 @@ export class AuthController {
   })
   @Post('resendConfirm')
   async resendConfirm(@Body('email') email: string) {
-    await this.authGateway.resendConfirm(email);
+    await this.authService.resendConfirm(email);
     return { message: 'Confirmation email sent successfully' };
   }
 
@@ -243,6 +243,6 @@ export class AuthController {
   })
   @Post('refreshToken')
   async refreshToken(@Body('refreshToken') refreshToken: string) {
-    return await this.authGateway.refreshToken(refreshToken);
+    return await this.authService.refreshToken(refreshToken);
   }
 }

@@ -3,7 +3,8 @@
     "allow": [
       "Bash(claude mcp add:*)",
       "Bash(claude mcp:*)",
-      "Bash(tree:*)"
+      "Bash(tree:*)",
+      "Bash(npm run build:*)"
     ],
     "deny": []
   }

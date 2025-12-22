@@ -1,11 +1,11 @@
-import { Controller, Post, Body, Get, Redirect, Query, BadRequestException, UseGuards, Request } from '@nestjs/common';
+import { Controller, Post, Body, Get, Query } from '@nestjs/common';
 import { AuthService, IAuthData } from './domain';
-import { RegisterUserDto, LoginUserDto, AuthDto, RefreshTokenDto } from './dtos';
+import { RegisterUserDto, LoginUserDto, AuthDto } from './dtos';
 import { UserDto } from '../user/dtos/user.dto';
 import { IUserData, RoleTypes } from '../user/domain';
 import { ApiTags, ApiOperation, ApiBody, ApiOkResponse, ApiResponse, ApiQuery, ApiBearerAuth } from '@nestjs/swagger';
 import { Public } from './public.decorator';
-import { FlatResponse, BaseErrorDto } from '#core';
+import { BaseErrorDto } from '#core';
 import { ApiSingleResponse } from '#/core';
 import { User } from './user.decorator';
 
@@ -70,12 +70,8 @@ export class AuthController {
     type: BaseErrorDto,
   })
   @Post('login')
-  async login(@Body() data: LoginUserDto) {
-    try {
-      return await this.authService.login(data.email, data.password);
-    } catch (e) {
-      throw new BadRequestException(e.message);
-    }
+  async login(@Body() data: LoginUserDto): Promise<IAuthData> {
+    return await this.authService.login(data.email, data.password);
   }
 
   @Public()

@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { IAuthGateway, IAuthData, UsersErrors, ICreateAuthData } from '../domain';
 import { authConfig } from '../auth.config';
 import { IUserData, IUserGateway, ICreateUserData, RoleTypes } from '../../user/domain';
@@ -163,19 +163,20 @@ export class BasicAuthGateway implements IAuthGateway {
       const user = await this.usersGateway.getUser(payload.id);
 
       if (!user) {
-        throw new UnauthorizedException();
+        throw new UsersErrors.UserNotExistsError();
       }
 
-      // const team = await this.prisma.team.findFirst({ where: { userId: user.id } });
       const tokens = await this.createTokens(user);
 
       return {
         id: user.id,
-        // teamId: team?.id,
         ...tokens,
       };
     } catch (error) {
-      throw new UnauthorizedException('Invalid refresh token');
+      if (error instanceof UsersErrors.UserNotExistsError) {
+        throw error;
+      }
+      throw new UsersErrors.InvalidTokenError('Invalid or expired refresh token');
     }
   }
 

@@ -5,6 +5,7 @@ export * from './userNotAuthorized.error';
 export * from './userBanned.error';
 export * from './userNotVerified.error';
 export * from './userNotExists.error';
+export * from './invalidToken.error';
 
 export class UserAlreadyVerifiedError extends Error {
   constructor(message = 'User is already verified') {

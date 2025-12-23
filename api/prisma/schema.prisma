@@ -9,8 +9,10 @@
 
 model File {
   id          String   @id
-  teamId      String
-  team        Team     @relation(fields: [teamId], references: [id])
+  teamId      String?
+  team        Team?    @relation(fields: [teamId], references: [id])
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
   name        String
   contentType String
   path        String
@@ -127,4 +129,5 @@ model User {
 
   teams     Team[]
   teamUsers TeamUser[]
+  files     File[]
 }

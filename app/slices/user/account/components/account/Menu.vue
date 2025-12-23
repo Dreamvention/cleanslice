@@ -3,31 +3,30 @@ const route = useRoute();
 
 const menuItems = [
   {
-    id: 'profile',
-    title: 'Profile',
-    link: pages.profile,
-    active: false,
-    icon: 'mdi-robot',
-    sortOrder: 1,
+    id: 'account',
+    title: 'Account',
+    link: pages.account,
+    icon: 'User',
   },
-
   {
-    id: 'apiKeys',
-    title: 'Api Keys',
-    link: pages.apiKeys,
-    active: false,
-    icon: 'mdi-book',
-    sortOrder: 1,
+    id: 'myFiles',
+    title: 'My Files',
+    link: pages.userFiles,
+    icon: 'File',
+  },
+  {
+    id: 'teams',
+    title: 'Teams',
+    link: pages.teams,
+    icon: 'Users',
   },
 ];
 
 const getMenuItems = computed(() => {
-  return menuItems.map((item) => {
-    if (route?.name) {
-      item.active = route.name.toString() === item.link ? true : false;
-    }
-    return item;
-  });
+  return menuItems.map((item) => ({
+    ...item,
+    active: route?.name?.toString() === item.link,
+  }));
 });
 </script>
 
@@ -40,10 +39,12 @@ const getMenuItems = computed(() => {
         v-for="item in getMenuItems"
         :key="item.id"
         :to="{ name: item.link }"
-        class="group flex w-full items-center rounded-md border border-transparent px-2 py-1 text-muted-foreground"
+        class="group flex w-full items-center gap-2 rounded-md border border-transparent px-2 py-1 text-muted-foreground hover:text-foreground"
         :class="{ '!font-semibold !text-foreground': item.active }"
         aria-current="page"
-        >{{ $t(item.title) }}
+      >
+        <Icon :name="item.icon" class="h-4 w-4" />
+        {{ $t(item.title) }}
       </nuxt-link>
     </div>
   </div>

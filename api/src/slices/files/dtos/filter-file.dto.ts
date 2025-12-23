@@ -1,14 +1,21 @@
 import { IsString, IsOptional } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IFilterFile } from '../domain';
 
 export class FilterFileDto implements IFilterFile {
-  teamId: string;
-  @ApiProperty({ type: String, required: false })
+  @ApiPropertyOptional({ type: String })
+  @IsString()
+  @IsOptional()
+  teamId?: string;
+  @ApiPropertyOptional({ type: String })
+  @IsString()
+  @IsOptional()
+  userId?: string;
+  @ApiPropertyOptional({ type: String })
   @IsString()
   @IsOptional()
   readonly type?: string;
-  @ApiProperty({ type: String, required: false })
+  @ApiPropertyOptional({ type: String })
   @IsString()
   @IsOptional()
   readonly contentType?: string;

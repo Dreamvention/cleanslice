@@ -7,6 +7,22 @@ import {
   formDataBodySerializer,
 } from '@hey-api/client-axios';
 import type {
+  UploadTeamFileData,
+  UploadTeamFileResponse,
+  GetTeamSignedUrlData,
+  GetTeamSignedUrlResponse,
+  GetTeamFilesData,
+  GetTeamFilesResponse,
+  CreateTeamFileData,
+  CreateTeamFileResponse,
+  UploadUserFileData,
+  UploadUserFileResponse,
+  GetUserSignedUrlData,
+  GetUserSignedUrlResponse,
+  GetUserFilesData,
+  GetUserFilesResponse,
+  CreateUserFileData,
+  CreateUserFileResponse,
   UploadFileData,
   UploadFileResponse,
   GetSignedUrlData,
@@ -96,7 +112,117 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 
 export class FilesService {
   /**
-   * Upload a file
+   * Upload a team file
+   */
+  public static uploadTeamFile<ThrowOnError extends boolean = false>(
+    options: Options<UploadTeamFileData, ThrowOnError>,
+  ) {
+    return (options.client ?? _heyApiClient).post<UploadTeamFileResponse, unknown, ThrowOnError>({
+      ...formDataBodySerializer,
+      url: '/files/team/upload',
+      ...options,
+      headers: {
+        'Content-Type': null,
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Get Signed Url for team file
+   */
+  public static getTeamSignedUrl<ThrowOnError extends boolean = false>(
+    options: Options<GetTeamSignedUrlData, ThrowOnError>,
+  ) {
+    return (options.client ?? _heyApiClient).get<GetTeamSignedUrlResponse, unknown, ThrowOnError>({
+      url: '/files/team/signedUrl',
+      ...options,
+    });
+  }
+
+  /**
+   * Get all team files
+   */
+  public static getTeamFiles<ThrowOnError extends boolean = false>(options?: Options<GetTeamFilesData, ThrowOnError>) {
+    return (options?.client ?? _heyApiClient).get<GetTeamFilesResponse, unknown, ThrowOnError>({
+      url: '/files/team',
+      ...options,
+    });
+  }
+
+  /**
+   * Create team file
+   */
+  public static createTeamFile<ThrowOnError extends boolean = false>(
+    options: Options<CreateTeamFileData, ThrowOnError>,
+  ) {
+    return (options.client ?? _heyApiClient).post<CreateTeamFileResponse, unknown, ThrowOnError>({
+      url: '/files/team',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Upload a user file
+   */
+  public static uploadUserFile<ThrowOnError extends boolean = false>(
+    options: Options<UploadUserFileData, ThrowOnError>,
+  ) {
+    return (options.client ?? _heyApiClient).post<UploadUserFileResponse, unknown, ThrowOnError>({
+      ...formDataBodySerializer,
+      url: '/files/user/upload',
+      ...options,
+      headers: {
+        'Content-Type': null,
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Get Signed Url for user file
+   */
+  public static getUserSignedUrl<ThrowOnError extends boolean = false>(
+    options: Options<GetUserSignedUrlData, ThrowOnError>,
+  ) {
+    return (options.client ?? _heyApiClient).get<GetUserSignedUrlResponse, unknown, ThrowOnError>({
+      url: '/files/user/signedUrl',
+      ...options,
+    });
+  }
+
+  /**
+   * Get all user files
+   */
+  public static getUserFiles<ThrowOnError extends boolean = false>(options?: Options<GetUserFilesData, ThrowOnError>) {
+    return (options?.client ?? _heyApiClient).get<GetUserFilesResponse, unknown, ThrowOnError>({
+      url: '/files/user',
+      ...options,
+    });
+  }
+
+  /**
+   * Create user file
+   */
+  public static createUserFile<ThrowOnError extends boolean = false>(
+    options: Options<CreateUserFileData, ThrowOnError>,
+  ) {
+    return (options.client ?? _heyApiClient).post<CreateUserFileResponse, unknown, ThrowOnError>({
+      url: '/files/user',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    });
+  }
+
+  /**
+   * Upload a file (team)
    */
   public static uploadFile<ThrowOnError extends boolean = false>(options: Options<UploadFileData, ThrowOnError>) {
     return (options.client ?? _heyApiClient).post<UploadFileResponse, unknown, ThrowOnError>({
@@ -155,7 +281,7 @@ export class FilesService {
   }
 
   /**
-   * Get all Files
+   * Get a File
    */
   public static getFile<ThrowOnError extends boolean = false>(options: Options<GetFileData, ThrowOnError>) {
     return (options.client ?? _heyApiClient).get<GetFileResponse, unknown, ThrowOnError>({
@@ -311,13 +437,13 @@ export class AuthService {
   }
 }
 
-export class ApiKeyService {
+export class ApiKeysService {
   /**
    * Get all apiKeys
    */
   public static getApiKeys<ThrowOnError extends boolean = false>(options?: Options<GetApiKeysData, ThrowOnError>) {
     return (options?.client ?? _heyApiClient).get<GetApiKeysResponse, unknown, ThrowOnError>({
-      url: '/apiKeys',
+      url: '/teams/{teamId}/apiKeys',
       ...options,
     });
   }
@@ -327,7 +453,7 @@ export class ApiKeyService {
    */
   public static createApiKey<ThrowOnError extends boolean = false>(options: Options<CreateApiKeyData, ThrowOnError>) {
     return (options.client ?? _heyApiClient).post<CreateApiKeyResponse, unknown, ThrowOnError>({
-      url: '/apiKeys',
+      url: '/teams/{teamId}/apiKeys',
       ...options,
       headers: {
         'Content-Type': 'application/json',
@@ -341,7 +467,7 @@ export class ApiKeyService {
    */
   public static deleteApiKey<ThrowOnError extends boolean = false>(options: Options<DeleteApiKeyData, ThrowOnError>) {
     return (options.client ?? _heyApiClient).delete<DeleteApiKeyResponse, unknown, ThrowOnError>({
-      url: '/apiKeys/{id}',
+      url: '/teams/{teamId}/apiKeys/{id}',
       ...options,
     });
   }
@@ -351,7 +477,7 @@ export class ApiKeyService {
    */
   public static getApiKey<ThrowOnError extends boolean = false>(options: Options<GetApiKeyData, ThrowOnError>) {
     return (options.client ?? _heyApiClient).get<GetApiKeyResponse, unknown, ThrowOnError>({
-      url: '/apiKeys/{id}',
+      url: '/teams/{teamId}/apiKeys/{id}',
       ...options,
     });
   }
@@ -361,7 +487,7 @@ export class ApiKeyService {
    */
   public static updateApiKey<ThrowOnError extends boolean = false>(options: Options<UpdateApiKeyData, ThrowOnError>) {
     return (options.client ?? _heyApiClient).put<UpdateApiKeyResponse, unknown, ThrowOnError>({
-      url: '/apiKeys/{id}',
+      url: '/teams/{teamId}/apiKeys/{id}',
       ...options,
       headers: {
         'Content-Type': 'application/json',

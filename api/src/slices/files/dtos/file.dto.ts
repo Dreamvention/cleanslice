@@ -1,10 +1,12 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IFileData } from '../domain';
 export class FileDto implements IFileData {
   @ApiProperty()
   public id: string;
-  @ApiProperty()
-  public teamId: string;
+  @ApiPropertyOptional()
+  public teamId?: string;
+  @ApiPropertyOptional()
+  public userId?: string;
   @ApiProperty()
   public name: string;
   @ApiProperty()

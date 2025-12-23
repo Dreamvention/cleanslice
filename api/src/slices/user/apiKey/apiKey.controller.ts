@@ -1,12 +1,14 @@
 import { Get, Post, Put, Delete, Body, Param, Query, Controller } from '@nestjs/common';
-import { ApiOperation, ApiBody } from '@nestjs/swagger';
+import { ApiOperation, ApiBody, ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ApiKeyService } from './domain';
 import { CreateApiKeyDto, UpdateApiKeyDto, ApiKeyDto, FilterApiKeyDto } from './dtos';
 import { ApiListResponse, ApiSingleResponse, ApiSuccessResponse } from '#core';
 import { plainToClass } from 'class-transformer';
 import { Team } from '../team/team.decorator';
 
-@Controller('apiKeys')
+@Controller('teams/:teamId/apiKeys')
+@ApiTags('apiKeys')
+@ApiBearerAuth()
 export class ApiKeyController {
   constructor(private apiKeyService: ApiKeyService) {}
 
@@ -14,6 +16,7 @@ export class ApiKeyController {
   @ApiListResponse(ApiKeyDto)
   @Get()
   async getApiKeys(@Team() team: any, @Query() query?: FilterApiKeyDto) {
+    if (!query) query = {};
     query.teamId = team.id;
 
     const apiKeys = await this.apiKeyService.getApiKeys(query);

@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import { ApiKeyService } from '#api';
+import { ApiKeysService } from '#api';
 
-const app = useNuxtApp();
 const route = useRoute();
 
 const { data, pending, error, refresh } = useAsyncData('apiKeys', () =>
-  ApiKeyService.getApiKeys({ query: { teamId: route.params.teamId as string } }),
+  ApiKeysService.getApiKeys({ path: { teamId: route.params.teamId as string } } as any),
 );
 
 const handleDelete = async (id: string) => {
-  await ApiKeyService.deleteApiKey({ path: { id } });
+  await ApiKeysService.deleteApiKey({ path: { teamId: route.params.teamId as string, id } } as any);
   refresh();
 };
 

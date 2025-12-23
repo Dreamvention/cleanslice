@@ -1,5 +1,6 @@
 export interface IUploadFileData {
-  teamId: string;
+  teamId?: string;
+  userId?: string;
   dataBuffer: Buffer;
   contentType: string;
   name: string;
@@ -8,7 +9,8 @@ export interface IUploadFileData {
 
 export interface IFileData {
   id: string;
-  teamId: string;
+  teamId?: string;
+  userId?: string;
   name: string;
   contentType: string;
   path: string;
@@ -18,7 +20,8 @@ export interface IFileData {
 }
 
 export interface ICreateFileData {
-  teamId: string;
+  teamId?: string;
+  userId?: string;
   contentType: string;
   name: string;
   path: string;

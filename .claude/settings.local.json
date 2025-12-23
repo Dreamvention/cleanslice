@@ -6,7 +6,10 @@
       "Bash(tree:*)",
       "Bash(npm run build:*)",
       "Bash(cat:*)",
-      "Bash(xargs:*)"
+      "Bash(xargs:*)",
+      "Bash(npx prisma generate)",
+      "Bash(npm run build:generate:*)",
+      "Bash(npm run:*)"
     ],
     "deny": []
   }

@@ -8,7 +8,7 @@ export abstract class IFilesGateway {
   abstract uploadFile(data: IUploadFileData): Promise<IFileData>;
   abstract createFile(data: ICreateFileData): Promise<IFileData>;
   abstract getFiles(filter: IFilterFile): Promise<IFileData[]>;
-  abstract getSignedUrl(teamId: string, key: string, contentType: string): Promise<{ url: string; path: string }>;
+  abstract getSignedUrl(ownerId: string, ownerType: 'team' | 'user', key: string, contentType: string): Promise<{ url: string; path: string }>;
   abstract getFile(id: string): Promise<IFileData>;
   abstract deleteFile(id: string): Promise<void>;
   abstract readFile(id: string): Promise<Readable>;
@@ -16,7 +16,8 @@ export abstract class IFilesGateway {
 }
 
 export interface IFilterFile {
-  teamId: string;
+  teamId?: string;
+  userId?: string;
   type?: string;
   contentType?: string;
 }

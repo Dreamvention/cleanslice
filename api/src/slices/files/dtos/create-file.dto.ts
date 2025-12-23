@@ -1,7 +1,14 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, IsOptional } from 'class-validator';
 export class CreateFileDto {
-  teamId: string;
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  teamId?: string;
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  userId?: string;
   @ApiProperty()
   @IsString()
   contentType: string;

@@ -1,9 +1,12 @@
-import { Team } from "../users/teams/teams"
+import { Team } from "../user/team/team"
+import { User } from "../user/user/user"
 
 model File {
   id          String   @id
-  teamId      String
-  team        Team     @relation(fields: [teamId], references: [id])
+  teamId      String?
+  team        Team?    @relation(fields: [teamId], references: [id])
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
   name        String
   contentType String
   path        String

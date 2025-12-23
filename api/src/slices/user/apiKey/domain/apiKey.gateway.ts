@@ -10,6 +10,6 @@ export abstract class IApiKeyGateway {
 }
 
 export interface IFilterApiKey {
-  teamId: string;
+  teamId?: string;
   name?: string;
 }

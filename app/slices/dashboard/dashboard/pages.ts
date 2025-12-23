@@ -1,5 +1,7 @@
-export const pages = {
+import { registerPages } from '#common/utils/pageRegistry';
+
+export const dashboardPages = {
   dashboard: 'dashboard',
-  logout: 'logout',
-  login: 'login',
 };
+
+registerPages(dashboardPages);

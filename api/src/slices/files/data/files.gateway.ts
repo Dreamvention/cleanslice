@@ -13,8 +13,13 @@ export class FilesGateway implements IFilesGateway {
     private readonly prisma: PrismaService,
     private readonly map: FileMapper,
   ) {}
-  async getSignedUrl(teamId: string, key: string, contentType: string): Promise<{ url: string; path: string }> {
-    const path = this.map.toPath(teamId, key);
+  async getSignedUrl(
+    ownerId: string,
+    ownerType: 'team' | 'user',
+    key: string,
+    contentType: string,
+  ): Promise<{ url: string; path: string }> {
+    const path = this.map.toPath(ownerId, ownerType, key);
     console.log('getSignedUrl', path);
     const url = await this.s3Repository.getSignedUrl(path, contentType);
     console.log('getSignedUrl url', url);
@@ -43,10 +48,16 @@ export class FilesGateway implements IFilesGateway {
   }
 
   async getFiles(filter: IFilterFile): Promise<IFileData[]> {
+    const where: { teamId?: string; userId?: string } = {};
+    if (filter.teamId) {
+      where.teamId = filter.teamId;
+    }
+    if (filter.userId) {
+      where.userId = filter.userId;
+    }
+
     const result = await this.prisma.file.findMany({
-      where: {
-        teamId: filter.teamId,
-      },
+      where,
       orderBy: {
         createdAt: 'desc',
       },

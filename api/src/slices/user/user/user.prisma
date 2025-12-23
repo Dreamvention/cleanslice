@@ -1,5 +1,6 @@
 import { Team } from "../team/team"
 import { TeamUser } from "../teamUser/teamUser"
+import { File } from "../../files/files"
 
 model User {
   id                    String   @id
@@ -22,4 +23,5 @@ model User {
 
   teams     Team[]
   teamUsers TeamUser[]
+  files     File[]
 }

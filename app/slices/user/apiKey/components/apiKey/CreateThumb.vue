@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ApiKeyService, CreateApiKeyDto } from '#api';
+import { ApiKeysService, CreateApiKeyDto } from '#api';
 
 import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/zod';
@@ -11,6 +11,7 @@ defineProps<{
 
 const emits = defineEmits<{ (e: 'create', value: any): void }>();
 const app = useNuxtApp();
+const route = useRoute();
 const open = ref(false);
 const apiKey = ref<string | undefined>(undefined);
 const _loading = ref(false);
@@ -33,7 +34,10 @@ const onSubmit = form.handleSubmit(async (values) => {
       name: values.name,
     } as CreateApiKeyDto;
 
-    const result = await ApiKeyService.createApiKey({ body: requestBody });
+    const result = await ApiKeysService.createApiKey({
+      path: { teamId: route.params.teamId as string },
+      body: requestBody,
+    } as any);
 
     apiKey.value = result?.data?.secret;
     emits('create', result);

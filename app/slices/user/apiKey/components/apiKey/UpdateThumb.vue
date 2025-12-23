@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ApiKeyService, UpdateApiKeyDto } from '#api';
+import { ApiKeysService, UpdateApiKeyDto } from '#api';
 
 import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/zod';
@@ -24,7 +24,7 @@ const open = computed({
 const _loading = ref(false);
 
 const { data, pending, error, refresh } = useAsyncData('apiKey', () =>
-  ApiKeyService.getApiKey({ path: { id: route.params.id as string } }),
+  ApiKeysService.getApiKey({ path: { teamId: route.params.teamId as string, id: route.params.id as string } } as any),
 );
 
 const formSchema = toTypedSchema(
@@ -44,7 +44,10 @@ const onSubmit = form.handleSubmit(async (values) => {
       name: values.name,
     } as UpdateApiKeyDto;
 
-    const result = await ApiKeyService.updateApiKey({ path: { id: route.params.id as string }, body: requestBody });
+    const result = await ApiKeysService.updateApiKey({
+      path: { teamId: route.params.teamId as string, id: route.params.id as string },
+      body: requestBody,
+    } as any);
 
     emits('update', result);
     _loading.value = false;

@@ -9,14 +9,14 @@ import { JwtService } from '@nestjs/jwt';
 export class MCPAuthService {
   public constructor(
     private readonly db: PrismaService,
-    private readonly apiKeysService: ApiKeyService,
+    private readonly ApiKeyService: ApiKeyService,
     private jwtService: JwtService,
   ) {}
 
   async getTeamFromRequest(request: Request): Promise<ITeamData | undefined> {
     const key = this.extractApiKeyFromHeader(request);
     if (key) {
-      const apiKey = await this.apiKeysService.useApiKey(key, request.headers.origin);
+      const apiKey = await this.ApiKeyService.useApiKey(key, request.headers.origin);
       return apiKey.team;
     }
     return;

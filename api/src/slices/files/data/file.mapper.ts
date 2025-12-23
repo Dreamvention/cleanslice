@@ -14,7 +14,8 @@ export class FileMapper {
   toData(data: IFileResponse): IFileData {
     return {
       id: data.id,
-      teamId: data.teamId,
+      teamId: data.teamId ?? undefined,
+      userId: data.userId ?? undefined,
       name: data.name,
       contentType: data.contentType,
       path: data.path,
@@ -24,24 +25,38 @@ export class FileMapper {
     };
   }
 
-  toPath(teamId: string, name: string) {
-    console.log(`${teamId}/${ulid()}-${name.replace(/\s/, '_')}`);
-    return `${teamId}/${ulid()}-${name.replace(/\s/, '_')}`;
+  toPath(ownerId: string, ownerType: 'team' | 'user', name: string) {
+    const prefix = ownerType === 'team' ? 'teams' : 'users';
+    const path = `${prefix}/${ownerId}/${ulid()}-${name.replace(/\s/g, '_')}`;
+    console.log(path);
+    return path;
   }
 
   toCreate(data: ICreateFileData | IUploadFileData): IFileCreateRequest {
     const id = `file-${uuid()}`;
     if (!data.path) {
-      data.path = this.toPath(data.teamId, data.name);
+      if (data.teamId) {
+        data.path = this.toPath(data.teamId, 'team', data.name);
+      } else if (data.userId) {
+        data.path = this.toPath(data.userId, 'user', data.name);
+      }
     }
 
-    return {
+    const createData: IFileCreateRequest = {
       id,
-      team: { connect: { id: data.teamId } },
       contentType: data.contentType,
       name: data.name,
-      path: data.path,
+      path: data.path!,
     };
+
+    if (data.teamId) {
+      createData.team = { connect: { id: data.teamId } };
+    }
+    if (data.userId) {
+      createData.user = { connect: { id: data.userId } };
+    }
+
+    return createData;
   }
 
   toUpdate(data: IUpdateFileData): IFileUpdateRequest {

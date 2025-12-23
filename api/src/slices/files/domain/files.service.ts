@@ -6,8 +6,13 @@ import { Injectable } from '@nestjs/common';
 export class FilesService {
   constructor(private readonly filesGateway: IFilesGateway) {}
 
-  async getSignedUrl(teamId: string, key: string, contentType: string): Promise<{ url: string; path: string }> {
-    return await this.filesGateway.getSignedUrl(teamId, key, contentType);
+  async getSignedUrl(
+    ownerId: string,
+    ownerType: 'team' | 'user',
+    key: string,
+    contentType: string,
+  ): Promise<{ url: string; path: string }> {
+    return await this.filesGateway.getSignedUrl(ownerId, ownerType, key, contentType);
   }
 
   uploadFile(data: IUploadFileData) {

@@ -1,20 +1,17 @@
-export const pages = {
+import { registerPages, getPages } from './pageRegistry';
+
+// Common/navigation pages (slice pages are auto-imported via plugin)
+const commonPages = {
   goToAfterLogin: 'teams',
   goToAfterRegister: 'confirm',
   goToNotAuthanticated: 'login',
   home: 'index',
-  dashboard: 'dashboard',
-  logout: 'logout',
-  login: 'login',
-  register: 'register',
-  account: 'account',
-  confirm: 'confirm',
+  notFound: 'not-found',
   privacyPolicy: 'privacy-policy',
   termsOfUse: 'terms-of-use',
-  teams: 'teams',
-  teamsItem: 'teams-teamId',
-  teamsCreate: 'teams-create',
-  teamsEdit: 'teams-teamId-edit',
-  apiKeys: 'teams-teamId-apiKeys',
-  apiKeysItem: 'teams-teamId-apiKeys-id',
 };
+
+registerPages(commonPages);
+
+// Export aggregated pages
+export const pages = getPages();

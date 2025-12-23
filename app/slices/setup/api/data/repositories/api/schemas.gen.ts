@@ -44,6 +44,9 @@ export const FileDtoSchema = {
     teamId: {
       type: 'string',
     },
+    userId: {
+      type: 'string',
+    },
     name: {
       type: 'string',
     },
@@ -65,12 +68,18 @@ export const FileDtoSchema = {
       type: 'string',
     },
   },
-  required: ['id', 'teamId', 'name', 'contentType', 'path', 'url', 'createdAt', 'updatedAt'],
+  required: ['id', 'name', 'contentType', 'path', 'url', 'createdAt', 'updatedAt'],
 } as const;
 
 export const CreateFileDtoSchema = {
   type: 'object',
   properties: {
+    teamId: {
+      type: 'string',
+    },
+    userId: {
+      type: 'string',
+    },
     contentType: {
       type: 'string',
     },

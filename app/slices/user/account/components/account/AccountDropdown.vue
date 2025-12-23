@@ -23,6 +23,12 @@ const menuItems = [
     icon: 'User',
   },
   {
+    id: 'myFiles',
+    title: 'My Files',
+    link: pages.userFiles,
+    icon: 'File',
+  },
+  {
     id: 'teams',
     title: 'Teams',
     link: pages.teams,

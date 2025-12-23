@@ -1,17 +1,10 @@
-export const pages = {
-  home: 'index',
-  dashboard: 'dashboard',
+import { registerPages } from '#common/utils/pageRegistry';
+
+export const authPages = {
   login: 'login',
   register: 'register',
-  profile: 'profile',
   logout: 'logout',
-  chatsItem: 'chats-id',
-  apiKeys: 'apiKeys',
-  apiKeysItem: 'apiKeys-id',
-  privacyPolicy: 'privacy-policy',
-  termsOfUse: 'terms-of-use',
   confirm: 'confirm',
-  agents: 'agents',
-  teamsCreate: 'teams-create',
-  teams: 'teams',
 };
+
+registerPages(authPages);

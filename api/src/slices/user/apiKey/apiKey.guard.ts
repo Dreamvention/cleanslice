@@ -7,7 +7,7 @@ import { Reflector } from '@nestjs/core';
 @Injectable()
 export class ApiKeysGuard extends CoreGuard {
   constructor(
-    private apiKeysService: ApiKeyService,
+    private ApiKeyService: ApiKeyService,
     reflector: Reflector,
   ) {
     super(reflector);
@@ -17,7 +17,7 @@ export class ApiKeysGuard extends CoreGuard {
     const request = context.switchToHttp().getRequest<Request>();
     const key = this.extractApiKeyFromHeader(request);
     if (key) {
-      const apiKey = await this.apiKeysService.useApiKey(key, request.headers.origin);
+      const apiKey = await this.ApiKeyService.useApiKey(key, request.headers.origin);
 
       if (!apiKey) throw new UnauthorizedException('Invalid API key');
       request['team'] = apiKey.team;

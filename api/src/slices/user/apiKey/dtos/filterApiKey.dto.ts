@@ -1,10 +1,13 @@
 import { IsOptional, IsString } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IFilterApiKey } from '../domain';
 export class FilterApiKeyDto implements IFilterApiKey {
-  teamId: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  teamId?: string;
 
-  @ApiProperty({ required: false })
+  @ApiPropertyOptional()
   @IsOptional()
   @IsString()
   name?: string;

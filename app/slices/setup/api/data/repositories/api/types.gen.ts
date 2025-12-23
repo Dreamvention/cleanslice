@@ -15,7 +15,8 @@ export type SignedUrlDto = {
 
 export type FileDto = {
   id: string;
-  teamId: string;
+  teamId?: string;
+  userId?: string;
   name: string;
   contentType: string;
   path: string;
@@ -25,6 +26,8 @@ export type FileDto = {
 };
 
 export type CreateFileDto = {
+  teamId?: string;
+  userId?: string;
   contentType: string;
   name: string;
   path: string;
@@ -160,6 +163,160 @@ export type CompletionDto = {
   }>;
 };
 
+export type UploadTeamFileData = {
+  body: {
+    file?: Blob | File;
+  };
+  path?: never;
+  query?: never;
+  url: '/files/team/upload';
+};
+
+export type UploadTeamFileResponses = {
+  /**
+   * Successfully received model list
+   */
+  200: SuccessModel;
+};
+
+export type UploadTeamFileResponse = UploadTeamFileResponses[keyof UploadTeamFileResponses];
+
+export type GetTeamSignedUrlData = {
+  body?: never;
+  path?: never;
+  query: {
+    path: string;
+    contentType: string;
+  };
+  url: '/files/team/signedUrl';
+};
+
+export type GetTeamSignedUrlResponses = {
+  /**
+   * Successfully received model list
+   */
+  200: SingleModel & {
+    data?: SignedUrlDto;
+  };
+};
+
+export type GetTeamSignedUrlResponse = GetTeamSignedUrlResponses[keyof GetTeamSignedUrlResponses];
+
+export type GetTeamFilesData = {
+  body?: never;
+  path?: never;
+  query?: {
+    teamId?: string;
+    userId?: string;
+    type?: string;
+    contentType?: string;
+  };
+  url: '/files/team';
+};
+
+export type GetTeamFilesResponses = {
+  200: ListModel & {
+    data?: Array<FileDto>;
+  };
+};
+
+export type GetTeamFilesResponse = GetTeamFilesResponses[keyof GetTeamFilesResponses];
+
+export type CreateTeamFileData = {
+  body: CreateFileDto;
+  path?: never;
+  query?: never;
+  url: '/files/team';
+};
+
+export type CreateTeamFileResponses = {
+  /**
+   * Successfully received model list
+   */
+  200: SingleModel & {
+    data?: FileDto;
+  };
+};
+
+export type CreateTeamFileResponse = CreateTeamFileResponses[keyof CreateTeamFileResponses];
+
+export type UploadUserFileData = {
+  body: {
+    file?: Blob | File;
+  };
+  path?: never;
+  query?: never;
+  url: '/files/user/upload';
+};
+
+export type UploadUserFileResponses = {
+  /**
+   * Successfully received model list
+   */
+  200: SuccessModel;
+};
+
+export type UploadUserFileResponse = UploadUserFileResponses[keyof UploadUserFileResponses];
+
+export type GetUserSignedUrlData = {
+  body?: never;
+  path?: never;
+  query: {
+    path: string;
+    contentType: string;
+  };
+  url: '/files/user/signedUrl';
+};
+
+export type GetUserSignedUrlResponses = {
+  /**
+   * Successfully received model list
+   */
+  200: SingleModel & {
+    data?: SignedUrlDto;
+  };
+};
+
+export type GetUserSignedUrlResponse = GetUserSignedUrlResponses[keyof GetUserSignedUrlResponses];
+
+export type GetUserFilesData = {
+  body?: never;
+  path?: never;
+  query?: {
+    teamId?: string;
+    userId?: string;
+    type?: string;
+    contentType?: string;
+  };
+  url: '/files/user';
+};
+
+export type GetUserFilesResponses = {
+  200: ListModel & {
+    data?: Array<FileDto>;
+  };
+};
+
+export type GetUserFilesResponse = GetUserFilesResponses[keyof GetUserFilesResponses];
+
+export type CreateUserFileData = {
+  body: CreateFileDto;
+  path?: never;
+  query?: never;
+  url: '/files/user';
+};
+
+export type CreateUserFileResponses = {
+  /**
+   * Successfully received model list
+   */
+  200: SingleModel & {
+    data?: FileDto;
+  };
+};
+
+export type CreateUserFileResponse = CreateUserFileResponses[keyof CreateUserFileResponses];
+
 export type UploadFileData = {
   body: {
     file?: Blob | File;
@@ -203,6 +360,8 @@ export type GetFilesData = {
   body?: never;
   path?: never;
   query?: {
+    teamId?: string;
+    userId?: string;
     type?: string;
     contentType?: string;
   };
@@ -552,9 +711,10 @@ export type GetApiKeysData = {
   body?: never;
   path?: never;
   query?: {
+    teamId?: string;
     name?: string;
   };
-  url: '/apiKeys';
+  url: '/teams/{teamId}/apiKeys';
 };
 
 export type GetApiKeysResponses = {
@@ -569,7 +729,7 @@ export type CreateApiKeyData = {
   body: CreateApiKeyDto;
   path?: never;
   query?: never;
-  url: '/apiKeys';
+  url: '/teams/{teamId}/apiKeys';
 };
 
 export type CreateApiKeyResponses = {
@@ -589,7 +749,7 @@ export type DeleteApiKeyData = {
     id: string;
   };
   query?: never;
-  url: '/apiKeys/{id}';
+  url: '/teams/{teamId}/apiKeys/{id}';
 };
 
 export type DeleteApiKeyResponses = {
@@ -607,7 +767,7 @@ export type GetApiKeyData = {
     id: string;
   };
   query?: never;
-  url: '/apiKeys/{id}';
+  url: '/teams/{teamId}/apiKeys/{id}';
 };
 
 export type GetApiKeyResponses = {
@@ -627,7 +787,7 @@ export type UpdateApiKeyData = {
     id: string;
   };
   query?: never;
-  url: '/apiKeys/{id}';
+  url: '/teams/{teamId}/apiKeys/{id}';
 };
 
 export type UpdateApiKeyResponses = {
